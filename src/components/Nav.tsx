@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { siteConfig } from "@/lib/content";
@@ -13,16 +13,8 @@ const sectionLinks = [
 ] as const;
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
   const lenis = useLenis();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const scrollToSection = useCallback(
     (id: string) => {
@@ -43,11 +35,7 @@ export function Nav() {
       initial={reduce ? false : { y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "border-b border-border/80 bg-surface/85 shadow-[0_8px_32px_rgba(21,24,29,0.06)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className="nav-glass fixed inset-x-0 top-0 z-50"
     >
       <nav className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
         <BrandLogo
